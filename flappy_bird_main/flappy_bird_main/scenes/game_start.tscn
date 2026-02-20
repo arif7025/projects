@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://b24l6yo67i607"]
+
+[ext_resource type="Texture2D" uid="uid://bq73t6bdomga6" path="res://assets/Start.png" id="1_cd562"]
+[ext_resource type="Script" uid="uid://b5ygsl0s4knso" path="res://scenes/start.gd" id="2_s5y6q"]
+
+[node name="Game Start" type="CanvasLayer"]
+
+[node name="Start" type="TextureButton" parent="."]
+offset_left = 342.0
+offset_top = 350.0
+offset_right = 940.0
+offset_bottom = 717.0
+texture_normal = ExtResource("1_cd562")
+script = ExtResource("2_s5y6q")

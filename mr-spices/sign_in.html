@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>MR-SPICES</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            width: 300px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .toggle {
+            margin-top: 10px;
+            color: #007BFF;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="goto-here">
+    <div class="py-1 bg-primary">
+        <div class="container">
+            <div class="row d-flex align-items-center">
+                <div class="col-md d-flex topper align-items-center">
+                    <span class="icon-phone2"></span>
+                    <span class="text">+1235 2355 98</span>
+                </div>
+                <div class="col-md d-flex topper align-items-center">
+                    <span class="icon-paper-plane"></span>
+                    <span class="text">mrspices@email.com</span>
+                </div>
+                <div class="col-md d-flex topper align-items-center text-lg-right">
+                    <span class="text">3-5 Business days delivery &amp; Free Returns</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MR-SPICES</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav">
+                <span class="oi oi-menu"></span> Menu
+            </button>
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdown04" data-toggle="dropdown">Shop</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="shop.html">Shop</a>
+                            <a class="dropdown-item" href="wishlist.html">Wishlist</a>
+                            <a class="dropdown-item" href="product-single.html">Single Product</a>
+                            <a class="dropdown-item" href="cart.html">Cart</a>
+                            <a class="dropdown-item" href="checkout.html">Checkout</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item cta cta-colored"><a href="cart.html" class="nav-link"><span class="icon-shopping_cart"></span>[0]</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="auth-container">
+        <h2 id="formTitle">Sign In</h2>
+        <form id="authForm">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" style="display: none;">
+            <button type="submit">Submit</button>
+        </form>
+        <p class="toggle" onclick="toggleForm()">Don't have an account? Sign Up</p>
+    </div>
+    
+    <script>
+        let isSignUp = false;
+        function toggleForm() {
+            isSignUp = !isSignUp;
+            document.getElementById("formTitle").textContent = isSignUp ? "Sign Up" : "Sign In";
+            document.getElementById("confirmPassword").style.display = isSignUp ? "block" : "none";
+            document.querySelector(".toggle").textContent = isSignUp ? "Already have an account? Sign In" : "Don't have an account? Sign Up";
+        }
+        document.getElementById("authForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            if (isSignUp && password !== confirmPassword) {
+                alert("Passwords do not match");
+                return;
+            }
+            alert(isSignUp ? "Signed Up Successfully" : "Signed In Successfully");
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>
